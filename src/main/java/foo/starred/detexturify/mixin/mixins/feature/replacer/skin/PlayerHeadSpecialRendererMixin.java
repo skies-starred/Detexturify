@@ -50,7 +50,7 @@ public class PlayerHeadSpecialRendererMixin {
         if (id == null) return null;
 
         final String key = id.replace(':', '-');
-        if (DetexturifyItemDataInstance.REPLACEMENTS.getValue().containsKey(key)) {
+        if (!DetexturifyItemDataInstance.INSTANCE.filter(key) || DetexturifyItemDataInstance.REPLACEMENTS.getValue().containsKey(key)) {
             duck.detexturify$profile(null);
             return null;
         }
@@ -59,8 +59,9 @@ public class PlayerHeadSpecialRendererMixin {
         if (entry == null) return null;
 
         final ResolvableProfile profile = entry.getProfile();
-        duck.detexturify$profile(profile);
+        if (profile == null) return null;
 
+        duck.detexturify$profile(profile);
         return profile;
     }
 }

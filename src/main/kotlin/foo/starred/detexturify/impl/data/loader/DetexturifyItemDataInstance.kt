@@ -4,6 +4,7 @@ import com.google.gson.JsonObject
 import com.mojang.serialization.Codec
 import foo.starred.detexturify.Detexturify
 import foo.starred.detexturify.annotation.impl.LoadableDetexturifyModule
+import foo.starred.detexturify.config.impl.DetexturifyConfig
 import foo.starred.detexturify.impl.data.data.SkyBlockItemData
 import foo.starred.detexturify.impl.network.NetworkAPI.request
 import foo.starred.kontext.api.storage.impl.generic.extension.mutableMap
@@ -36,5 +37,13 @@ object DetexturifyItemDataInstance {
                 }
             }
         }
+    }
+
+    fun filter(key: String): Boolean {
+        if (DetexturifyConfig.filterType == DetexturifyConfig.FilterType.WHITELIST) {
+            return key !in WHITELIST.value
+        }
+
+        return key in BLACKLIST.value
     }
 }

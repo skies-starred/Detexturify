@@ -5,7 +5,9 @@ import com.teamresourceful.resourcefulconfigkt.api.ConfigKt
 import foo.starred.detexturify.Detexturify
 import foo.starred.detexturify.annotation.impl.LoadableDetexturifyModule
 import foo.starred.detexturify.config.state.observe
+import foo.starred.detexturify.impl.gui.screen.DetexturifyItemsScreen
 import foo.starred.kontext.abstraction.client.impl.MinecraftClient
+import foo.starred.kontext.abstraction.gui.MinecraftGui
 
 @LoadableDetexturifyModule
 object DetexturifyConfig : ConfigKt("detexturify/config") {
@@ -13,6 +15,21 @@ object DetexturifyConfig : ConfigKt("detexturify/config") {
     override val description = Literal("Removes the forced Hypixel SkyBlock texture pack.")
 
     init {
+        separator {
+            title = "§cItems"
+            description = "Manage SkyBlock item overrides"
+        }
+
+        button {
+            title = "Item Editor"
+            description = "Browse, whitelist, blacklist, and replace item textures."
+            text = "Open"
+
+            onClick {
+                MinecraftGui.screen(DetexturifyItemsScreen)
+            }
+        }
+
         separator {
             title = "§cConfig"
             description = "Customise Detexturify"
@@ -51,7 +68,7 @@ object DetexturifyConfig : ConfigKt("detexturify/config") {
 
     var filterType by enum(FilterType.WHITELIST) {
         name = Literal("Filter type")
-        description = Literal("Determines which items use custom textures. Use Blacklist to apply custom textures to all items except those listed, or Whitelist to apply custom textures only to the listed items.\nTry running \"/detexturify whitelist\" and \"/detexturify blacklist\"!")
+        description = Literal("Determines which items use custom textures. Use Blacklist to apply custom textures to all items except those listed, or Whitelist to apply custom textures only to the listed items.\nTry running \"/detexturify gui\"!")
     }
 
     init {

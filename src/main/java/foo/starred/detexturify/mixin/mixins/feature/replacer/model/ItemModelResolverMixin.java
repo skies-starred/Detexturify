@@ -100,16 +100,16 @@ public class ItemModelResolverMixin {
         if (id == null) return original;
 
         final String key = id.replace(':', '-');
-        if (!detexturify$filter(duck, key)) {
-            duck.detexturify$id(model);
-            return original;
-        }
-
         final String path = DetexturifyItemDataInstance.REPLACEMENTS.getValue().get(key);
         if (path != null) {
             final Identifier replacement = Identifier.withDefaultNamespace(path);
             duck.detexturify$id(replacement);
             return replacement;
+        }
+
+        if (!detexturify$filter(duck, key)) {
+            duck.detexturify$id(model);
+            return original;
         }
 
         if (special == 0 || detexturify$katanas.contains(key)) {
@@ -140,10 +140,7 @@ public class ItemModelResolverMixin {
         final Boolean cached = duck.detexturify$filtered();
         if (cached != null) return cached;
 
-        final boolean filtered = DetexturifyConfig.INSTANCE.getFilterType() == DetexturifyConfig.FilterType.WHITELIST
-                ? !DetexturifyItemDataInstance.WHITELIST.getValue().contains(key)
-                : DetexturifyItemDataInstance.BLACKLIST.getValue().contains(key);
-
+        final boolean filtered = DetexturifyItemDataInstance.INSTANCE.filter(key);
         duck.detexturify$filtered(filtered);
         return filtered;
     }

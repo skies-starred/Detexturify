@@ -14,11 +14,11 @@ data class SkyBlockItemData(
     val model: String
 ) {
     val id: Identifier = Identifier.parse(model)
-    val profile: ResolvableProfile = tryCreate(texture)
+    val profile: ResolvableProfile? = texture?.takeIf { it.isNotEmpty() }?.let(::tryCreate)
 
     companion object {
-        private fun tryCreate(texture: String?): ResolvableProfile {
-            val uuid = UUID.nameUUIDFromBytes($$"$${Detexturify.Data.id}$custom$$${texture.orEmpty()}".toByteArray())
+        private fun tryCreate(texture: String): ResolvableProfile {
+            val uuid = UUID.nameUUIDFromBytes($$"$${Detexturify.Data.id}$custom$$$texture".toByteArray())
             return ResolvableProfile.createResolved(GameProfile(uuid, Detexturify.Data.name, PropertyMap(ImmutableMultimap.of("textures", Property("textures", texture)))))
         }
     }
