@@ -3,12 +3,16 @@ package foo.starred.detexturify.impl.gui.scroll
 import foo.starred.kontext.abstraction.client.extension.client
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.Screen
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.resources.Identifier
+
+//~ if >= 26.4 'renderer.RenderPipelines' -> 'gui.GuiPipeline'
+import net.minecraft.client.renderer.RenderPipelines
 
 class GuiScrollArea() {
     private val menu = Identifier.withDefaultNamespace("textures/gui/menu_list_background.png")
     private val inworld = Identifier.withDefaultNamespace("textures/gui/inworld_menu_list_background.png")
+    private val header0 = Identifier.withDefaultNamespace("textures/gui/inworld_header_separator.png")
+    private val footer0 = Identifier.withDefaultNamespace("textures/gui/inworld_footer_separator.png")
     private val scroller = Identifier.withDefaultNamespace("widget/scroller")
     private val track = Identifier.withDefaultNamespace("widget/scroller_background")
 
@@ -97,11 +101,14 @@ class GuiScrollArea() {
     fun surface(graphics: GuiGraphicsExtractor) {
         val ingame = client.level != null
         val background = if (ingame) inworld else menu
-        val header = if (ingame) Screen.INWORLD_HEADER_SEPARATOR else Screen.HEADER_SEPARATOR
-        val footer = if (ingame) Screen.INWORLD_FOOTER_SEPARATOR else Screen.FOOTER_SEPARATOR
+        val header = if (ingame) header0 else Screen.HEADER_SEPARATOR
+        val footer = if (ingame) footer0 else Screen.FOOTER_SEPARATOR
 
+        //~ if >= 26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
         graphics.blit(RenderPipelines.GUI_TEXTURED, background, x0, y0, x0.toFloat(), (y0 + offset.toInt()).toFloat(), w0, h0, 32, 32)
+        //~ if >= 26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
         graphics.blit(RenderPipelines.GUI_TEXTURED, header, x0, y0 - 2, 0f, 0f, w0, 2, 32, 2)
+        //~ if >= 26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
         graphics.blit(RenderPipelines.GUI_TEXTURED, footer, x0, y0 + h0, 0f, 0f, w0, 2, 32, 2)
     }
 
@@ -110,11 +117,13 @@ class GuiScrollArea() {
         if (max <= 0.0) return
 
         val bar = x0 + w0 - 6
+        //~ if >= 26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, track, bar, y0, 6, h0)
 
         val thumb = ((h0.toDouble() / total.coerceAtLeast(1)) * h0).toInt().coerceIn(32, h0)
         val travel = (h0 - thumb).coerceAtLeast(1)
 
+        //~ if >= 26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, scroller, bar, y0 + ((offset / max) * travel).toInt(), 6, thumb)
     }
 }

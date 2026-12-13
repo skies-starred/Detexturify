@@ -12,7 +12,6 @@ import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.EditBox
 import net.minecraft.client.gui.components.Tooltip
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
@@ -21,6 +20,9 @@ import foo.starred.kontext.abstraction.text.renderer.MinecraftFontRenderer
 import foo.starred.kontext.api.format.extension.component.literal
 import kotlin.math.ceil
 import kotlin.math.floor
+
+//~ if >= 26.4 'renderer.RenderPipelines' -> 'gui.GuiPipeline'
+import net.minecraft.client.renderer.RenderPipelines
 
 class InspectorPane(
     private val cache: DetexturifyPreviewCache,
@@ -136,11 +138,13 @@ class InspectorPane(
             return
         }
 
+        //~ if >= 26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, slot, x1, y1, 38, 38)
         scale(graphics, icon, x1 + 3, y1 + 3)
 
         val info = replacement?.let {
             MinecraftFontRenderer.extract(graphics, "→", x1 + 45, y1 + 15, color = 0xFFA0A0A0.toInt(), center = true)
+            //~ if >= 26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, slot, x1 + 52, y1, 38, 38)
 
             scale(graphics, it, x1 + 55, y1 + 3)
@@ -171,6 +175,7 @@ class InspectorPane(
             val top = (area.y0 + 2 + index / columns * 22 - area.offset).toInt()
             val hovered = within && x0 in left until left + 20 && y0 in top until top + 20
 
+            //~ if >= 26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, slot, left, top, 20, 20)
             graphics.item(tile.icon, left + 2, top + 2)
 
@@ -239,9 +244,13 @@ class InspectorPane(
     fun sync() {
         val target = current()
         val shown = target != null
+        //~ if >= 26.4 '.visible = shown' -> '.setVisible(shown)'
         toggle.visible = shown
+        //~ if >= 26.4 '.visible = shown' -> '.setVisible(shown)'
         reset.visible = shown
+        //~ if >= 26.4 '.visible = shown' -> '.setVisible(shown)'
         clear.visible = shown
+        //~ if >= 26.4 '.visible = shown' -> '.setVisible(shown)'
         lookup.visible = shown
 
         if (target == null) {

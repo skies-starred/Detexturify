@@ -62,8 +62,7 @@ object DetexturifyPackCacheInstance {
 
         CACHE.mkdirs()
         mainThread {
-            //~ if >= 26.2 'client.toastManager' -> 'client.gui.toastManager()'
-            SystemToast.add(client.toastManager, PERIODIC_NOTIFICATION, "Caching Hypixel pack".literal(), "This is a one-time download. Please wait a moment.".literal())
+            SystemToast.add(client.gui.toastManager(), PERIODIC_NOTIFICATION, "Caching Hypixel pack".literal(), "This is a one-time download. Please wait a moment.".literal())
         }
 
         val temp = File(CACHE, "pack.tmp")

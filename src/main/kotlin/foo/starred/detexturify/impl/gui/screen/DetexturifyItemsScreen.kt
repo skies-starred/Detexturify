@@ -11,8 +11,11 @@ import foo.starred.kontext.abstraction.text.renderer.MinecraftFontRenderer
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
+import net.minecraft.resources.Identifier
+
+//~ if >= 26.4 'renderer.RenderPipelines' -> 'gui.GuiPipeline'
+import net.minecraft.client.renderer.RenderPipelines
 
 object DetexturifyItemsScreen : Screen(Component.literal("Detexturify")) {
     private val cache by lazy {
@@ -34,6 +37,7 @@ object DetexturifyItemsScreen : Screen(Component.literal("Detexturify")) {
         }
     }
 
+    private val separator = Identifier.withDefaultNamespace("textures/gui/inworld_header_separator.png")
     private val panes: List<AbstractGuiPane> by lazy { listOf(catalog, inspector) }
     private var selected: String? = null
     private var initialized = false
@@ -76,21 +80,27 @@ object DetexturifyItemsScreen : Screen(Component.literal("Detexturify")) {
         setInitialFocus(catalog.search)
     }
 
+    //~ if >= 26.4 'graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float' -> 'graphics: GuiGraphicsExtractor'
     override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+        //~ if >= 26.4 'graphics, mouseX, mouseY, partialTick' -> 'graphics'
         super.extractBackground(graphics, mouseX, mouseY, partialTick)
 
-        val header = if (client.level == null) HEADER_SEPARATOR else INWORLD_HEADER_SEPARATOR
+        val header = if (client.level == null) HEADER_SEPARATOR else separator
+        //~ if >= 26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
         graphics.blit(RenderPipelines.GUI_TEXTURED, header, 0, 31, 0f, 0f, width, 2, 32, 2)
 
         for (pane in panes) pane.background(graphics)
     }
 
+    //~ if >= 26.4 'graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float' -> 'graphics: GuiGraphicsExtractor'
     override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+        //~ if >= 26.4 'graphics, mouseX, mouseY, partialTick' -> 'graphics'
         super.extractRenderState(graphics, mouseX, mouseY, partialTick)
 
         MinecraftFontRenderer.extract(graphics, title, width / 2, 6, center = true)
         MinecraftFontRenderer.extract(graphics, "Swap servers for changes to take effect in-game", width / 2, 18, color = 0xFFA0A0A0.toInt(), center = true)
 
+        //~ if >= 26.4 'mouseX, mouseY' -> 'graphics.mouseX(), graphics.mouseY()'
         for (pane in panes) pane.render(graphics, mouseX, mouseY)
     }
 

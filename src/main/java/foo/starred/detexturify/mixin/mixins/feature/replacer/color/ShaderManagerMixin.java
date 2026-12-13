@@ -12,7 +12,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Map;
 
-//? if >= 26.3 {
+//? if >= 26.4 {
+/*import com.google.common.collect.ImmutableMap;
+import com.mojang.blaze3d.pipeline.ShaderSource;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+*///?} else if >= 26.3 {
 /*import com.google.common.collect.ImmutableMap;
 import com.mojang.renderpearl.api.pipeline.ShaderSource;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;

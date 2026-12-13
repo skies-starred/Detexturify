@@ -69,10 +69,17 @@ kotlin {
 
 tasks {
     processResources {
-        val r = mapOf("id" to mod("id"), "name" to mod("name"), "version" to mod("version"), "minecraft" to lib("compatibility"), "tweaker" to mod("tweaker"))
+        val properties = buildMap {
+            put("id", mod("id"))
+            put("name", mod("name"))
+            put("version", mod("version"))
+            put("tweaker", mod("tweaker"))
 
-        inputs.properties(r)
-        filesMatching("fabric.mod.json") { expand(r) }
+            put("minecraft", lib("compatibility"))
+        }
+
+        inputs.properties(properties)
+        filesMatching("fabric.mod.json") { expand(properties) }
     }
 
     register<Copy>("buildAndCollect") {
@@ -85,10 +92,11 @@ tasks {
 }
 
 fun DependencyHandlerScope.shadow(dep: Any, config: ExternalModuleDependency.() -> Unit = {}) {
-    val d = create((dep as? Provider<*>)?.get() ?: dep) as ExternalModuleDependency
-    d.config()
-    include(d)
-    implementation(d)
+    val dependency = create((dep as? Provider<*>)?.get() ?: dep) as ExternalModuleDependency
+    dependency.config()
+
+    include(dependency)
+    implementation(dependency)
 }
 
 fun Provider<MinimalExternalModuleDependency>.find(): String {
