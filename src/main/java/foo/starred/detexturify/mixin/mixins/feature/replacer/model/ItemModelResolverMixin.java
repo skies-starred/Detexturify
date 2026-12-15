@@ -88,7 +88,7 @@ public class ItemModelResolverMixin {
         }
 
         final CompoundTag tag = ItemStackGenericExtensionsKt.customData(stack);
-        if (tag == null) return null;
+        if (tag == null) return original;
 
         final int mode = tag.getInt("td_attune_mode").orElse(-1);
         if (mode == -1 && tag.contains("quiver_arrow")) {
