@@ -175,14 +175,12 @@ object DetexturifyPackCacheInstance {
         return object : PackResources by original {
             override fun getResource(type: PackType, location: Identifier): IoSupplier<InputStream>? {
                 if (location.path.startsWith("textures/gui/title/background/panorama")) return null
-                if (location.namespace == "minecraft" && location.path.startsWith("textures/gui/sprites/tooltip")) return null
                 return original.getResource(type, location)
             }
 
             override fun listResources(type: PackType, namespace: String, path: String, output: PackResources.ResourceOutput) {
                 original.listResources(type, namespace, path) { id: Identifier, stream: IoSupplier<InputStream> ->
                     if (id.path.startsWith("textures/gui/title/background/panorama")) return@listResources
-                    if (id.namespace == "minecraft" && id.path.startsWith("textures/gui/sprites/tooltip")) return@listResources
                     output.accept(id, stream)
                 }
             }

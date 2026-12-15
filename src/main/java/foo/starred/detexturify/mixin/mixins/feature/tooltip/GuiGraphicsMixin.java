@@ -12,6 +12,9 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(value = GuiGraphicsExtractor.class, priority = Integer.MIN_VALUE)
 public class GuiGraphicsMixin {
     @Unique
+    private static final Identifier detexturify$vanilla = Identifier.fromNamespaceAndPath("detexturify", "vanilla");
+
+    @Unique
     private static boolean detexturify$bool = DetexturifyConfig.INSTANCE.getEnabled().getValue() && DetexturifyConfig.INSTANCE.getVanillaTooltip().getValue();
 
     static {
@@ -28,10 +31,10 @@ public class GuiGraphicsMixin {
 
     @ModifyVariable(method = "tooltip", at = @At("HEAD"), ordinal = 0, argsOnly = true)
     private Identifier detexturify$renderTooltip(Identifier style) {
-        if (style == null) return null;
         if (!detexturify$bool) return style;
-        if (!style.getNamespace().equals("hypixel_skyblock")) return style;
+        if (style == null) return detexturify$vanilla;
+        if (style.getNamespace().equals("hypixel_skyblock")) return detexturify$vanilla;
 
-        return null;
+        return style;
     }
 }
