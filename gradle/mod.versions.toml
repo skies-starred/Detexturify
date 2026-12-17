@@ -1,6 +1,6 @@
 [versions]
 id = "detexturify"
 name = "Detexturify"
-version = "0.1.5"
+version = "0.1.6"
 group = "foo.starred"
 tweaker = "detexturify.accesswidener"
