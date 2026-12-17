@@ -76,14 +76,16 @@ public class ItemModelResolverMixin {
 
         final Identifier model = (Identifier) original;
         if (model == null) return null;
-        if (!model.getNamespace().equals("hypixel_skyblock")) return original;
+
+        final boolean hypixel = model.getNamespace().equals("hypixel_skyblock");
+        if (!hypixel && DetexturifyItemDataInstance.REPLACEMENTS.getValue().isEmpty()) return original;
 
         final ItemStackDuck duck = (ItemStackDuck) (Object) stack;
         final Identifier cached = duck.detexturify$id();
         final int special = duck.detexturify$special();
 
         if (cached != null) {
-            if (detexturify$component) stack.set(DataComponents.ITEM_MODEL, cached);
+            if (detexturify$component && !cached.equals(model)) stack.set(DataComponents.ITEM_MODEL, cached);
             return cached;
         }
 
@@ -91,7 +93,7 @@ public class ItemModelResolverMixin {
         if (tag == null) return original;
 
         final int mode = tag.getInt("td_attune_mode").orElse(-1);
-        if (mode == -1 && tag.contains("quiver_arrow")) {
+        if (hypixel && mode == -1 && tag.contains("quiver_arrow")) {
             duck.detexturify$id(detexturify$arrow);
             return detexturify$arrow;
         }
@@ -102,12 +104,12 @@ public class ItemModelResolverMixin {
         final String key = id.replace(':', '-');
         final String path = DetexturifyItemDataInstance.REPLACEMENTS.getValue().get(key);
         if (path != null) {
-            final Identifier replacement = Identifier.withDefaultNamespace(path);
+            final Identifier replacement = Identifier.parse(path);
             duck.detexturify$id(replacement);
             return replacement;
         }
 
-        if (!detexturify$filter(duck, key)) {
+        if (!hypixel || !detexturify$filter(duck, key)) {
             duck.detexturify$id(model);
             return original;
         }
